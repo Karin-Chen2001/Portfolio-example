@@ -6,57 +6,288 @@
     <title>英打學習軟體設計作品</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans TC', sans-serif; }
-        :root {
-            --bg-overlay: rgba(255, 255, 255, 0.92);
-            --card-bg: #ffffff;
-            --text-main: #111111;
-            --text-sub: #555555;
-            --primary-green: #1C4D3B;
-            --accent-green: #2E7D62;
-            --light-green-bg: #E8F5E9;
-            --border-light: #e5e7eb;
-            --shadow-square: 0 8px 20px rgba(0, 0, 0, 0.05);
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        body { background-color: #fafafa; color: var(--text-main); line-height: 1.5; min-height: 100vh; position: relative; }
-        .bg-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-            background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2000&auto=format&fit=crop');
-            background-size: cover; background-position: center; background-attachment: fixed; z-index: -1;
-        }
-        .container { max-width: 900px; margin: 0 auto; padding: 3.5rem 1.5rem 2rem; }
-        .back-nav { margin-bottom: 1.5rem; }
-        .btn-back { display: inline-block; color: var(--primary-green); text-decoration: none; font-weight: 700; font-size: 0.95rem; }
-        .btn-back:hover { text-decoration: underline; }
-        .main-header { text-align: center; margin-bottom: 2.5rem; }
-        .main-header h1 { font-size: 2.2rem; font-weight: 900; color: #111111; margin-bottom: 0.6rem; }
-        .main-header p { color: var(--text-sub); font-size: 1.05rem; }
-        .section-title { font-size: 1.35rem; color: var(--primary-green); font-weight: 700; margin: 2rem 0 1.2rem; border-left: 4px solid var(--primary-green); padding-left: 0.8rem; }
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
-        .square-card { background-color: var(--card-bg); border: 1.5px solid var(--border-light); border-radius: 10px; padding: 1.2rem 1.4rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-square); transition: all 0.25s ease; }
-        .square-card:hover { transform: translateY(-3px); border-color: var(--primary-green); box-shadow: 0 10px 25px rgba(28, 77, 59, 0.12); }
-        .card-tag { display: inline-block; background-color: var(--light-green-bg); color: var(--primary-green); font-weight: 700; font-size: 0.8rem; padding: 0.2rem 0.6rem; border-radius: 4px; margin-bottom: 0.5rem; width: fit-content; }
-        .card-title { font-size: 1.15rem; color: var(--text-main); font-weight: 700; margin-bottom: 0.5rem; }
-        .card-desc { color: var(--text-sub); font-size: 0.88rem; line-height: 1.5; margin-bottom: 1rem; }
-        .btn-main { display: block; width: 100%; text-align: center; padding: 0.6rem 1rem; background-color: var(--primary-green); color: #ffffff; font-size: 0.9rem; font-weight: 700; text-decoration: none; border-radius: 6px; transition: background 0.2s ease; }
-        .btn-main:hover { background-color: var(--accent-green); }
-        footer { text-align: center; color: var(--text-sub); font-size: 0.85rem; padding-top: 1.5rem; border-top: 1px solid var(--border-light); margin-top: 2rem; }
 
-        /* ===== 本頁新增的樣式 ===== */
+        :root {
+            --bg-coffee: #3A2A20;         /* 深烘焙咖啡色底 */
+            --bg-overlay: rgba(46, 33, 24, 0.88);
+            --card-bg: #F9F4EC;           /* 溫潤羊皮紙米色 */
+            --text-light: #F7F1E5;        /* 淺象牙白文字（用於深咖啡背景上） */
+            --text-light-sub: #D6C7B2;    /* 淺卡其副標文字 */
+            --text-dark: #3B2B20;         /* 深咖啡主文字（用於米色卡片內） */
+            --text-dark-sub: #6B5647;     /* 暖褐副文字 */
+            --btn-light: #EADBC8;         /* 淺奶茶色按鍵 */
+            --btn-light-hover: #DFCBB2;   /* 按鍵懸停暖沙色 */
+            --accent-gold: #A67C52;       /* 古典銅金色點綴 */
+            --tag-bg: #EFE5D8;            /* 淺米褐標籤底色 */
+            --border-vintage: #C8B59E;    /* 復古細框線 */
+            --shadow-vintage: 0 12px 30px rgba(20, 12, 7, 0.35);
+        }
+
+        body {
+            background-color: var(--bg-coffee);
+            color: var(--text-dark);
+            font-family: 'Noto Serif TC', serif;
+            line-height: 1.7;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+                              url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem 2.5rem;
+        }
+
+        .back-nav {
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-back {
+            display: inline-block;
+            background-color: var(--btn-light);
+            color: var(--text-dark);
+            border: 1px solid var(--border-vintage);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            letter-spacing: 1px;
+            padding: 0.45rem 1rem;
+            border-radius: 3px;
+            box-shadow: 0 4px 12px rgba(15, 9, 5, 0.25);
+            transition: all 0.25s ease;
+        }
+
+        .btn-back:hover {
+            background-color: var(--btn-light-hover);
+            border-color: var(--accent-gold);
+            transform: translateY(-1px);
+        }
+
+        .main-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.8rem;
+            border-bottom: 1px solid rgba(214, 199, 178, 0.3);
+            position: relative;
+        }
+
+        .main-header::after {
+            content: "✦";
+            position: absolute;
+            bottom: -0.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--bg-coffee);
+            color: var(--accent-gold);
+            padding: 0 1rem;
+            font-size: 0.9rem;
+        }
+
+        .main-header h1 {
+            font-family: 'Noto Serif TC', 'Cormorant Garamond', serif;
+            font-size: 2.35rem;
+            font-weight: 900;
+            color: var(--text-light);
+            letter-spacing: 3px;
+            margin-bottom: 0.65rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-header p {
+            color: var(--text-light-sub);
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            color: var(--text-light);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 2.2rem 0 1.3rem;
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 0.9rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.6rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .square-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-vintage);
+            outline: 4px solid var(--card-bg);
+            border-radius: 4px;
+            padding: 1.55rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-vintage);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .square-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(15, 9, 5, 0.45);
+        }
+
+        .card-tag {
+            display: inline-block;
+            background-color: var(--tag-bg);
+            color: var(--accent-gold);
+            border: 1px solid var(--border-vintage);
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            padding: 0.2rem 0.7rem;
+            border-radius: 2px;
+            margin-bottom: 0.7rem;
+            width: fit-content;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.7rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed var(--border-vintage);
+        }
+
+        .card-desc {
+            color: var(--text-dark-sub);
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            margin-bottom: 1.15rem;
+        }
+
+        .btn-main {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 0.68rem 1rem;
+            background-color: var(--btn-light);
+            color: var(--text-dark);
+            border: 1px solid var(--border-vintage);
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            border-radius: 3px;
+            box-shadow: 0 2px 6px rgba(59, 43, 32, 0.08);
+            transition: all 0.25s ease;
+        }
+
+        .btn-main:hover {
+            background-color: var(--btn-light-hover);
+            border-color: var(--accent-gold);
+            color: #261A12;
+            transform: translateY(-1px);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-light-sub);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            padding-top: 1.3rem;
+            border-top: 1px solid rgba(214, 199, 178, 0.25);
+            margin-top: 2.5rem;
+        }
+
+        /* ===== 本頁新增與調整的樣式 ===== */
         .version { grid-column: 1 / -1; }
-        .levels { padding-left: 1.4rem; margin-bottom: 1rem; color: var(--text-sub); font-size: 0.88rem; line-height: 1.7; }
-        .coming { border-style: dashed; box-shadow: none; text-align: center; }
-        .coming:hover { transform: none; box-shadow: none; border-color: var(--border-light); }
-        details { margin-top: 1rem; }
-        summary { cursor: pointer; font-weight: 700; font-size: 0.9rem; color: var(--primary-green); }
-        .preview { display: block; width: 100%; height: 480px; margin-top: 0.8rem; border: 1.5px solid var(--border-light); border-radius: 8px; background: #ffffff; }
-        .about { color: var(--text-sub); font-size: 0.95rem; line-height: 1.7; }
+        .levels {
+            padding-left: 1.4rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-dark-sub);
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.75;
+        }
+        .levels li {
+            margin-bottom: 0.3rem;
+        }
+        .coming {
+            border-style: dashed;
+            outline-style: dashed;
+            box-shadow: none;
+            text-align: center;
+            background-color: rgba(249, 244, 236, 0.9);
+        }
+        .coming:hover {
+            transform: none;
+            box-shadow: none;
+            border-color: var(--border-vintage);
+        }
+        details {
+            margin-top: 1.1rem;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: #7D532C;
+            letter-spacing: 0.5px;
+        }
+        summary:hover {
+            color: var(--text-dark);
+        }
+        .preview {
+            display: block;
+            width: 100%;
+            height: 480px;
+            margin-top: 0.85rem;
+            border: 1.5px solid var(--border-vintage);
+            border-radius: 4px;
+            background: #ffffff;
+        }
+        .about {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-vintage);
+            outline: 4px solid var(--card-bg);
+            border-radius: 4px;
+            padding: 1.4rem 1.75rem;
+            color: var(--text-dark-sub);
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 0.94rem;
+            line-height: 1.8;
+            box-shadow: var(--shadow-vintage);
+        }
+        .about p + p {
+            margin-top: 0.7rem;
+        }
         .sr-only { position: absolute; left: -9999px; }
-        a:focus-visible, summary:focus-visible { outline: 3px solid #b45309; outline-offset: 3px; }
+        a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 3px; }
         @media (max-width: 600px) {
-            .main-header h1 { font-size: 1.8rem; }
+            .main-header h1 { font-size: 1.8rem; letter-spacing: 2px; }
             .preview { height: 360px; }
         }
     </style>
@@ -104,7 +335,12 @@
                     <div>
                         <span class="card-tag">辦公室英打</span>
                         <h3 class="card-title">第二階段新辦公室英打雛形</h3>
-                        <p class="card-desc">辦公室情境的英打學習遊戲「打字上班族：七天試用期」第二階段雛形。</p>
+                        <p class="card-desc">從早期偏重單純字母與小遊戲練習的階段，推進到「打字上班族：七天試用期」第二階段的新辦公室情境雛形，把打字練習融入日常職場任務與節奏中。</p>
+                        <ul class="levels">
+                            <li><strong>情境轉換：</strong>以辦公室試用期為主題，讓打字操作更貼近實際工作節奏與任務目標。</li>
+                            <li><strong>雛形定位：</strong>驗證新場景介面、操作回饋與關卡流程的可用性，為後續完整關卡與規則打底。</li>
+                            <li><strong>學習延伸：</strong>在維持敲擊準確度與反應速度的同時，逐步提升連續輸入與實務情境的代入感。</li>
+                        </ul>
                     </div>
                     <a href="https://karin-chen2001.github.io/office-typing-game/" class="btn-main" target="_blank" rel="noopener">開啟作品網頁<span class="sr-only">（另開新視窗）</span></a>
                 </div>
@@ -119,7 +355,10 @@
             </div>
 
             <h2 class="section-title">設計說明</h2>
-            <p class="about">這個作品想讓初學者不用一開始就面對整個鍵盤，而是從少數按鍵開始，透過餵怪獸、接水果等遊戲任務慢慢熟悉英文字母位置。</p>
+            <div class="about">
+                <p>這個作品想讓初學者不用一開始就面對整個鍵盤，而是從少數按鍵開始，透過餵怪獸、接水果等遊戲任務慢慢熟悉英文字母位置。</p>
+                <p>進入第二階段新辦公室英打雛形後，進一步嘗試把打字練習放進「七天試用期」的辦公室情境裡，讓練習不只停留在單點按鍵，也能體驗階段推進與任務挑戰。</p>
+            </div>
         </main>
 
         <footer>
