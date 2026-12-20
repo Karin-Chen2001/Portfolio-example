@@ -86,7 +86,7 @@
 
         .main-header {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 2.2rem;
             padding-bottom: 1.8rem;
             border-bottom: 1px solid rgba(214, 199, 178, 0.3);
             position: relative;
@@ -118,6 +118,46 @@
             color: var(--text-light-sub);
             font-size: 1.05rem;
             letter-spacing: 1px;
+        }
+
+        /* 最上方主推連結列 */
+        .top-featured {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-vintage);
+            outline: 4px solid var(--card-bg);
+            border-radius: 4px;
+            padding: 1.25rem 1.6rem;
+            margin-bottom: 2.2rem;
+            box-shadow: var(--shadow-vintage);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.2rem;
+        }
+
+        .top-featured-label {
+            display: inline-block;
+            background-color: var(--tag-bg);
+            color: var(--accent-gold);
+            border: 1px solid var(--border-vintage);
+            font-weight: 700;
+            font-size: 0.76rem;
+            letter-spacing: 1.2px;
+            padding: 0.15rem 0.6rem;
+            border-radius: 2px;
+            margin-bottom: 0.35rem;
+        }
+
+        .top-featured-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .top-featured .btn-main {
+            width: auto;
+            white-space: nowrap;
+            padding: 0.65rem 1.25rem;
         }
 
         .section-title {
@@ -288,6 +328,8 @@
         a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 3px; }
         @media (max-width: 600px) {
             .main-header h1 { font-size: 1.8rem; letter-spacing: 2px; }
+            .top-featured { flex-direction: column; align-items: stretch; }
+            .top-featured .btn-main { width: 100%; }
             .preview { height: 360px; }
         }
     </style>
@@ -304,15 +346,40 @@
             <p>從一顆按鈕開始，一關一關做出英文打字學習遊戲。以下收錄各個版本的作品連結。</p>
         </header>
 
+        <!-- 網頁最上方：最終期末完成作品連結 -->
+        <section class="top-featured" aria-label="最終期末完成作品連結">
+            <div>
+                <span class="top-featured-label">最新完成版本</span>
+                <div class="top-featured-title">最終期末完成作品－辦公室英打遊戲</div>
+            </div>
+            <a href="https://karin-chen2001.github.io/office-typing-game/" class="btn-main" target="_blank" rel="noopener">前往遊玩<span class="sr-only">（另開新視窗）</span></a>
+        </section>
+
         <main>
             <h2 class="section-title">作品版本</h2>
             <div class="card-grid">
 
-                <!-- ========== 版本卡片（新增版本時，複製整個 square-card 區塊） ========== -->
+                <!-- ========== 版本卡片：最終期末完成作品 ========== -->
+                <div class="square-card version">
+                    <div>
+                        <span class="card-tag">辦公室英打</span>
+                        <h3 class="card-title">最終期末完成作品－辦公室英打遊戲</h3>
+                        <p class="card-desc">從早期偏重單純字母與小遊戲練習的階段，推進到「打字上班族：七天試用期」的新辦公室情境，把打字練習融入日常職場任務與節奏中。</p>
+                        <ul class="levels">
+                            <li><strong>情境轉換：</strong>以辦公室試用期為主題，讓打字操作更貼近實際工作節奏與任務目標。</li>
+                            <li><strong>完整體驗：</strong>整合場景介面、操作回饋與關卡流程，呈現較完整的期末成果。</li>
+                            <li><strong>學習延伸：</strong>在維持敲擊準確度與反應速度的同時，逐步提升連續輸入與實務情境的代入感。</li>
+                        </ul>
+                    </div>
+                    <a href="https://karin-chen2001.github.io/office-typing-game/" class="btn-main" target="_blank" rel="noopener">開啟作品網頁<span class="sr-only">（另開新視窗）</span></a>
+                </div>
+                <!-- ========== 版本卡片結束 ========== -->
+
+                <!-- ========== 版本卡片：初稿英打遊戲 ========== -->
                 <div class="square-card version">
                     <div>
                         <span class="card-tag">英打樂園</span>
-                        <h3 class="card-title">英打樂園：開發歷程（English-typing-3-5）</h3>
+                        <h3 class="card-title">初稿英打遊戲</h3>
                         <p class="card-desc">用鍵盤輸入字母的英文打字遊戲，每一關各加入一項新功能，每關都有可以直接遊玩的版本。</p>
                         <ol class="levels">
                             <li>第 1 關：種下第一顆種子（標題與開始按鈕）</li>
@@ -325,24 +392,8 @@
 
                     <details>
                         <summary>在這裡預覽作品</summary>
-                        <iframe class="preview" src="https://karin-chen2001.github.io/English-typing-3-5/" title="英打樂園作品預覽" loading="lazy"></iframe>
+                        <iframe class="preview" src="https://karin-chen2001.github.io/English-typing-3-5/" title="初稿英打遊戲作品預覽" loading="lazy"></iframe>
                     </details>
-                </div>
-                <!-- ========== 版本卡片結束 ========== -->
-
-                <!-- ========== 版本卡片：第二階段新辦公室英打雛形 ========== -->
-                <div class="square-card version">
-                    <div>
-                        <span class="card-tag">辦公室英打</span>
-                        <h3 class="card-title">第二階段新辦公室英打雛形</h3>
-                        <p class="card-desc">從早期偏重單純字母與小遊戲練習的階段，推進到「打字上班族：七天試用期」第二階段的新辦公室情境雛形，把打字練習融入日常職場任務與節奏中。</p>
-                        <ul class="levels">
-                            <li><strong>情境轉換：</strong>以辦公室試用期為主題，讓打字操作更貼近實際工作節奏與任務目標。</li>
-                            <li><strong>雛形定位：</strong>驗證新場景介面、操作回饋與關卡流程的可用性，為後續完整關卡與規則打底。</li>
-                            <li><strong>學習延伸：</strong>在維持敲擊準確度與反應速度的同時，逐步提升連續輸入與實務情境的代入感。</li>
-                        </ul>
-                    </div>
-                    <a href="https://karin-chen2001.github.io/office-typing-game/" class="btn-main" target="_blank" rel="noopener">開啟作品網頁<span class="sr-only">（另開新視窗）</span></a>
                 </div>
                 <!-- ========== 版本卡片結束 ========== -->
 
@@ -357,7 +408,7 @@
             <h2 class="section-title">設計說明</h2>
             <div class="about">
                 <p>這個作品想讓初學者不用一開始就面對整個鍵盤，而是從少數按鍵開始，透過餵怪獸、接水果等遊戲任務慢慢熟悉英文字母位置。</p>
-                <p>進入第二階段新辦公室英打雛形後，進一步嘗試把打字練習放進「七天試用期」的辦公室情境裡，讓練習不只停留在單點按鍵，也能體驗階段推進與任務挑戰。</p>
+                <p>進入最終期末完成作品－辦公室英打遊戲後，進一步把打字練習放進「七天試用期」的辦公室情境裡，讓練習不只停留在單點按鍵，也能體驗階段推進與任務挑戰。</p>
             </div>
         </main>
 
